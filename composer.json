@@ -1,0 +1,11 @@
+{
+	"name" : "atos/juntaext112_cover_streaming",
+	"description" : "This Module gives functionality to cover_streaming",
+	"type" : "drupal-custom-module",
+	"license" : "GPL-2.0+",
+	"authors" : [{
+			"name" : ".",
+			"role" : "."
+		}
+	]
+}

@@ -1,0 +1,59 @@
+<?php
+use \Drupal\node\NodeInterface;
+
+/**
+ * @file
+ * Primary module hooks for juntaext112_cover_streaming module.
+ *
+ * @DCG
+ * This file is no longer required in Drupal 8.
+ * @see https://www.drupal.org/node/2217931
+ */
+
+/**
+ * @param array $variables
+ */
+function juntaext112_cover_streaming_preprocess_block(array &$variables) {
+    $idMedia = false;
+
+    if(isset($variables['content']['#block_content'])){
+
+        $content = $variables['content']['#block_content'];
+        $type_block = '';
+
+        if(!$content == null){
+            $type_block = $content->bundle();
+        }
+
+        if ($type_block == 'cover_streaming') {
+            if(isset($variables['content']['#block_content']->field_cover_video[0])){
+                $idMedia = $variables['content']['#block_content']->field_cover_video[0]->target_id;
+
+                $media = \Drupal\media\Entity\Media::load($idMedia);
+                if ($media) {
+                    // Extract video ID: use field_id_video if filled, otherwise extract from oEmbed URL.
+                    $videoId = '';
+                    if (!$media->get('field_id_video')->isEmpty()) {
+                        $videoId = (string) $media->get('field_id_video')->value;
+                    }
+                    elseif (!$media->get('field_media_oembed_video_1')->isEmpty()) {
+                        $videoUrl = (string) $media->get('field_media_oembed_video_1')->value;
+                        if (preg_match('/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&\s]+)/', $videoUrl, $matches)) {
+                            $videoId = $matches[1];
+                        }
+                    }
+
+                    $variables['video_id'] = $videoId;
+                    $variables['video_title'] = !$media->get('field_title')->isEmpty()
+                        ? (string) $media->get('field_title')->value
+                        : (string) $media->label();
+                    $variables['video_subtitle'] = !$media->get('field_subtitle')->isEmpty()
+                        ? (string) $media->get('field_subtitle')->value
+                        : '';
+                }
+            }
+            $variables['media'] = $idMedia;
+            $variables['#cache']['max-age'] = 0;
+        }
+    }
+}

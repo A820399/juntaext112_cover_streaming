@@ -1,0 +1,6 @@
+name: Streaming
+type: module
+description: Modulo para streaming en directo
+package: Custom
+core_version_requirement: ^9 || ^10
+version: v0.1-rc2
