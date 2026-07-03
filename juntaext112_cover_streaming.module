@@ -1,6 +1,7 @@
 <?php
 use \Drupal\node\NodeInterface;
 
+
 /**
  * @file
  * Primary module hooks for juntaext112_cover_streaming module.
